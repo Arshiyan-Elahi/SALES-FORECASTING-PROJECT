@@ -23,7 +23,7 @@ METRICS_PATH = REPO_DIR / "metrics.json"
 TIME_STEP = 12
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data
 def load_history() -> pd.DataFrame:
     """Load history for plotting (no ML training happens here)."""
     if not DATA_PATH.exists():
@@ -39,7 +39,7 @@ def load_history() -> pd.DataFrame:
     return df[["Passengers"]].sort_index()
 
 
-@st.cache_resource(show_spinner=True)
+@st.cache_resource
 def load_artifacts() -> tuple[object | None, object | None, dict]:
     """
     Load the pre-trained model + fitted scaler + saved metrics.
